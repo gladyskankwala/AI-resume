@@ -2,6 +2,9 @@ import NavBar from "~/components/NavBar";
 import type { Route } from "./+types/home";
 import { resumes } from "constants/index";
 import ResumeCard from "~/components/ResumeCard";
+import { usePuterStore } from "~/lib/puter";
+import { useNavigate } from "react-router";
+import { useEffect } from "react";
 
 
 export function meta({}: Route.MetaArgs) {
@@ -12,6 +15,19 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+
+
+  const {auth} = usePuterStore();
+  const navigation = useNavigate();
+
+  useEffect(() =>{
+      if(!auth.isAuthenticated) navigation("/auth?next=/");
+  }, [auth.isAuthenticated])
+
+
+
+
+
   return <main className="bg-[url('/images/bg-main.svg')] bg-cover">
     <NavBar />
 
@@ -23,7 +39,7 @@ export default function Home() {
     
 
 
-    {resumes.length > 0 && (
+     {resumes.length > 0 && (
        <div className="resumes-section">
         {resumes.map((resume) =>(
           <ResumeCard key={resume.id} resume={resume}/>
